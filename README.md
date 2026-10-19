@@ -54,7 +54,7 @@ CAN 总线跨板通信，B 板 OLED 显示当前姿态：
 
 ### 4. MCU 端推理（`can-B板/Hardware/ml_model.c`）
 - 纯 C 实现：环形缓冲 → 特征提取 → 标准化 → **决策树遍历推理**。
-- 无浮点依赖的轻量实现，Flash 占用极小。
+- 轻量实现：模型参数以 const 数组固化在 Flash，推理无动态内存分配，占用极小。
 - 配合 **启发式规则**（物理阈值）做多级融合判断，兼顾实时性与抗误报。
 
 ### 5. 实时告警（`can-B板/User/main.c`）
@@ -151,4 +151,4 @@ python train_model.py       # 训练并导出 C 数组
 ## 联系方式
 
 - GitHub：https://github.com/z3063254283-a11y/EdgeGuard-Inertial-AI
-- 邮箱：z3063254283@gmail.com
+- 邮箱：3063254283@qq.com

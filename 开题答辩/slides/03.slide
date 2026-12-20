@@ -1,0 +1,38 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', flexDirection: 'column', padding: '46px 60px 0 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#0E3F8C' }} />
+
+    <Box style={{ height: 60, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 34, color: '#0E3F8C', fontWeight: 'bold' }}>研究背景</Text>
+        <Text style={{ fontSize: 15, color: '#8B97A8' }}>01</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 22, marginTop: 26, height: 300 }}>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '26px 26px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 17, color: '#1E4FA8', fontWeight: 'bold' }}>应用需求</Text>
+            <Text style={{ fontSize: 26, color: '#0E3F8C', fontWeight: 'bold', marginTop: 12 }}>设备姿态要实时、准确地判定</Text>
+            <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.7, marginTop: 16, flex: 1 }}>
+                工业设备安装校准、物流运输防倾倒、结构倾斜预警等场景，都需要实时区分「水平、倾斜、晃动」三种状态，并要求本地快速响应。
+            </Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: '26px 26px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 17, color: '#D9534F', fontWeight: 'bold' }}>现有方案不足</Text>
+            <Text style={{ fontSize: 26, color: '#0E3F8C', fontWeight: 'bold', marginTop: 12 }}>集中式难扩展，云端式依赖网络</Text>
+            <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.7, marginTop: 16, flex: 1 }}>
+                集中式单点采集，监测点一多走线长、负荷大；云端式把判定放到上位机，无网络环境失效，且存在传输时延。
+            </Text>
+        </Box>
+    </Box>
+
+    <Box style={{ marginTop: 24, background: '#0E3F8C', borderRadius: 6, padding: '28px 34px', flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+        <Text style={{ fontSize: 18, color: '#B9CDEC', letterSpacing: 1, width: 96 }}>本课题思路</Text>
+        <Text style={{ fontSize: 25, color: '#FFFFFF', fontWeight: 'bold', flex: 1, lineHeight: 1.5 }}>
+            分布式采集 · CAN 总线互联 · 边缘端判定，节点本地毫秒级给出结果
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 18, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>成都锦城学院 · 计算机与软件学院</Text>
+        <Text style={{ fontSize: 14, color: '#1E4FA8' }}>03</Text>
+    </Box>
+</Slide>

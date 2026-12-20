@@ -1,0 +1,63 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', flexDirection: 'column', padding: '46px 60px 0 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#0E3F8C' }} />
+
+    <Box style={{ height: 60, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 34, color: '#0E3F8C', fontWeight: 'bold' }}>进度安排</Text>
+        <Text style={{ fontSize: 15, color: '#8B97A8' }}>05</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 24, marginTop: 24, height: 480 }}>
+        <Box style={{ width: 720, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', height: 50, background: '#0E3F8C', alignItems: 'center', paddingLeft: 20, paddingRight: 20 }}>
+                <Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: 'bold', width: 210 }}>时间</Text>
+                <Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: 'bold', flex: 1 }}>工作内容</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', height: 68, alignItems: 'center', paddingLeft: 20, paddingRight: 20, borderBottom: '1px solid #E5E7EB' }}>
+                <Text style={{ fontSize: 16, color: '#4A5568', width: 210 }}>11月—12月初</Text>
+                <Text style={{ fontSize: 17, color: '#1A2230', flex: 1 }}>查阅资料、撰写开题报告、参加开题答辩</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', height: 68, alignItems: 'center', paddingLeft: 20, paddingRight: 20, borderBottom: '1px solid #E5E7EB', background: '#F7F9FC' }}>
+                <Text style={{ fontSize: 16, color: '#4A5568', width: 210 }}>12月—1月</Text>
+                <Text style={{ fontSize: 17, color: '#1A2230', flex: 1 }}>方案细化、硬件复核、驱动与系统框架</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', height: 68, alignItems: 'center', paddingLeft: 20, paddingRight: 20, borderBottom: '1px solid #E5E7EB' }}>
+                <Text style={{ fontSize: 16, color: '#4A5568', width: 210 }}>2月</Text>
+                <Text style={{ fontSize: 17, color: '#1A2230', flex: 1 }}>双节点通信与心跳机制联调</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', height: 68, alignItems: 'center', paddingLeft: 20, paddingRight: 20, border: '1px solid #1E4FA8' }}>
+                <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold', width: 210 }}>3月</Text>
+                <Text style={{ fontSize: 17, color: '#1A2230', fontWeight: 'bold', flex: 1 }}>数据采集、模型训练与部署，月底中期检查</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', height: 68, alignItems: 'center', paddingLeft: 20, paddingRight: 20, borderBottom: '1px solid #E5E7EB', background: '#F7F9FC' }}>
+                <Text style={{ fontSize: 16, color: '#4A5568', width: 210 }}>4月—5月中</Text>
+                <Text style={{ fontSize: 17, color: '#1A2230', flex: 1 }}>融合优化、性能测试、论文初稿</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', height: 68, alignItems: 'center', paddingLeft: 20, paddingRight: 20, borderBottom: '1px solid #E5E7EB' }}>
+                <Text style={{ fontSize: 16, color: '#4A5568', width: 210 }}>5月下旬—6月</Text>
+                <Text style={{ fontSize: 17, color: '#1A2230', flex: 1 }}>论文定稿、查重、答辩</Text>
+            </Box>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+            <Text style={{ fontSize: 19, color: '#1E4FA8', fontWeight: 'bold' }}>预期成果</Text>
+            <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '16px 20px', flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, color: '#1A2230', fontWeight: 'bold' }}>一套实物系统</Text>
+                <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 6, lineHeight: 1.55 }}>硬件 + 固件 + 客户端</Text>
+            </Box>
+            <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '16px 20px', flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, color: '#1A2230', fontWeight: 'bold' }}>一组实验数据</Text>
+                <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 6, lineHeight: 1.55 }}>准确率 · 时延 · 资源占用</Text>
+            </Box>
+            <Box style={{ background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 4, padding: '16px 20px', flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, color: '#1A2230', fontWeight: 'bold' }}>论文与材料</Text>
+                <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 6, lineHeight: 1.55 }}>按学院模板完成各阶段文档</Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 18, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>成都锦城学院 · 计算机与软件学院</Text>
+        <Text style={{ fontSize: 14, color: '#1E4FA8' }}>09</Text>
+    </Box>
+</Slide>

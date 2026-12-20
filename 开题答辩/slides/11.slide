@@ -1,0 +1,28 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', flexDirection: 'column', padding: '46px 60px 0 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#0E3F8C' }} />
+
+    <Box style={{ height: 60, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 34, color: '#0E3F8C', fontWeight: 'bold' }}>参考文献</Text>
+        <Text style={{ fontSize: 15, color: '#8B97A8' }}>REFERENCES</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+    <Box style={{ flexDirection: 'column', gap: 11, marginTop: 24 }}>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[1] Breiman L, Friedman J H, Olshen R A, et al. Classification and Regression Trees[M]. New York: Chapman and Hall, 1984.</Text>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[2] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: Machine Learning in Python[J]. Journal of Machine Learning Research, 2011, 12: 2825-2830.</Text>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[3] David R, Duke J, Jain A, et al. TensorFlow Lite Micro: Embedded Machine Learning for TinyML Systems[C]//Proceedings of Machine Learning and Systems. 2021, 3: 800-811.</Text>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[4] Warden P, Situnayake D. TinyML: Machine Learning with TensorFlow Lite on Arduino and Ultra-Low-Power Microcontrollers[M]. Sebastopol: O'Reilly Media, 2019.</Text>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[5] Robert Bosch GmbH. CAN Specification Version 2.0[Z]. Stuttgart: Robert Bosch GmbH, 1991.</Text>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[6] ISO. ISO 11898-1:2015 Road Vehicles—Controller Area Network (CAN)—Part 1: Data Link Layer and Physical Signalling[S]. Geneva: ISO, 2015.</Text>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[7] Barry R. Mastering the FreeRTOS Real Time Kernel: A Hands-On Tutorial Guide[M]. Real Time Engineers Ltd., 2016.</Text>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[8] STMicroelectronics. RM0008 Reference Manual: STM32F101xx, STM32F102xx, STM32F103xx Advanced ARM-based 32-bit MCUs[Z]. 2021.</Text>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[9] InvenSense Inc. MPU-6000 and MPU-6050 Product Specification[Z]. 2013.</Text>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[10] 野火. FreeRTOS 内核实现与应用开发实战指南——基于 STM32[M]. 2019.</Text>
+        <Text style={{ fontSize: 15, color: '#333B47', lineHeight: 1.5 }}>[11] 刘火良, 杨森. STM32库开发实战指南[M]. 2版. 北京: 机械工业出版社, 2017.</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 18, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>成都锦城学院 · 计算机与软件学院</Text>
+        <Text style={{ fontSize: 14, color: '#1E4FA8' }}>11</Text>
+    </Box>
+</Slide>

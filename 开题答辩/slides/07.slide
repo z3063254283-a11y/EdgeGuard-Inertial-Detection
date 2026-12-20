@@ -1,0 +1,55 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', flexDirection: 'column', padding: '46px 60px 0 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#0E3F8C' }} />
+
+    <Box style={{ height: 60, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 34, color: '#0E3F8C', fontWeight: 'bold' }}>数据是怎么判断的</Text>
+        <Text style={{ fontSize: 15, color: '#8B97A8' }}>03</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 14, marginTop: 24, height: 210 }}>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '18px 18px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>① 采数据</Text>
+            <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold', marginTop: 6 }}>六轴 · 50ms 一帧</Text>
+            <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65, marginTop: 8, flex: 1 }}>MPU6050 采加速度 + 角速度，共 6 路，塞进 20 帧环形缓冲。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '18px 18px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>② 提特征</Text>
+            <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold', marginTop: 6 }}>18 维特征</Text>
+            <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65, marginTop: 8, flex: 1 }}>滑窗步长 5，每窗算均值 / 方差 / 峰峰值，6 通道 × 3 = 18 维。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '18px 18px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>③ 标准化 + 决策树</Text>
+            <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold', marginTop: 6 }}>轻量推理</Text>
+            <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65, marginTop: 8, flex: 1 }}>减均值除标准差，送进常量数组化的树，逐层比阈值走到叶子出类别。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#FFFFFF', border: '2px solid #1E4FA8', borderRadius: 6, padding: '18px 18px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 14, color: '#D9534F', fontWeight: 'bold' }}>④ 规则 + 树融合</Text>
+            <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold', marginTop: 6 }}>规则优先 · 树兜底</Text>
+            <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65, marginTop: 8, flex: 1 }}>启发式先判，判异常直接信；判正常才看树，树连续 3 帧异常才升级，压误报。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ marginTop: 20, flexDirection: 'row', gap: 18, height: 190 }}>
+        <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderLeft: '3px solid #1E4FA8', borderRadius: 4, padding: '16px 20px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 19, color: '#0E3F8C', fontWeight: 'bold' }}>启发式规则怎么判</Text>
+            <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65, marginTop: 8, flex: 1 }}>角速度方差巨大 → 猛晃；水平分量大或陀螺仪单向转动 → 倾斜；方差中等 → 震动；否则正常。阈值由实测数据标定。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderLeft: '3px solid #1E4FA8', borderRadius: 4, padding: '16px 20px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 19, color: '#0E3F8C', fontWeight: 'bold' }}>为什么这样融合</Text>
+            <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.65, marginTop: 8, flex: 1 }}>实测：树节点少、训练数据不多，倾斜回正帧会单帧误报；而规则四场景全对。所以规则做主力、树做兜底。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ marginTop: 18, background: '#0E3F8C', borderRadius: 6, padding: '18px 26px', flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+        <Text style={{ fontSize: 17, color: '#B9CDEC', fontWeight: 'bold', width: 130 }}>优点</Text>
+        <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold', flex: 1, lineHeight: 1.5 }}>
+            响应快（本地毫秒级）· 误报低（规则+多帧去抖）· 可解释（树是判断流程图）
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 18, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>成都锦城学院 · 计算机与软件学院</Text>
+        <Text style={{ fontSize: 14, color: '#1E4FA8' }}>07</Text>
+    </Box>
+</Slide>

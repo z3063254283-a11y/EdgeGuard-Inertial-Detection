@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', flexDirection: 'column', padding: '46px 60px 0 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#0E3F8C' }} />
+
+    <Box style={{ height: 60, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 34, color: '#0E3F8C', fontWeight: 'bold' }}>研究内容与目标</Text>
+        <Text style={{ fontSize: 15, color: '#8B97A8' }}>02</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 18, marginTop: 22, height: 240 }}>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '18px 20px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold' }}>系统总体设计</Text>
+            <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.7, marginTop: 8, flex: 1 }}>A/B 双节点架构，B 板感知、A 板控制，CAN 互联。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '18px 20px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold' }}>硬件与驱动</Text>
+            <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.7, marginTop: 8, flex: 1 }}>F103 最小系统、MPU6050、OLED、CAN 收发与调试串口。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '18px 20px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold' }}>通信协议</Text>
+            <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.7, marginTop: 8, flex: 1 }}>定义帧 ID、校验和与心跳机制，实现跨板可靠通信。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ flexDirection: 'row', gap: 18, marginTop: 16, height: 240 }}>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '18px 20px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold' }}>RTOS 任务调度</Text>
+            <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.7, marginTop: 8, flex: 1 }}>划分采集、特征、推理、CAN 收发、状态机等任务并同步。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '18px 20px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold' }}>特征与模型</Text>
+            <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.7, marginTop: 8, flex: 1 }}>滑窗提取均值/方差/峰峰值，决策树训练并导出 C 数组。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '18px 20px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold' }}>客户端与测试</Text>
+            <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.7, marginTop: 8, flex: 1 }}>浏览器看板实现展示与下发，设计用例完成联调测试。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ marginTop: 16, background: '#F0F5FC', border: '1px solid #3D7BD9', borderRadius: 6, padding: '16px 26px', flexDirection: 'row', alignItems: 'center', gap: 20 }}>
+        <Text style={{ fontSize: 18, color: '#1E4FA8', fontWeight: 'bold', width: 150 }}>量化目标</Text>
+        <Text style={{ fontSize: 21, color: '#0E3F8C', fontWeight: 'bold', flex: 1 }}>
+            三态识别准确率 · 判定响应时延 · Flash / RAM 占用
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 18, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>成都锦城学院 · 计算机与软件学院</Text>
+        <Text style={{ fontSize: 14, color: '#1E4FA8' }}>05</Text>
+    </Box>
+</Slide>

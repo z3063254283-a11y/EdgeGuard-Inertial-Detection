@@ -1,0 +1,45 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', flexDirection: 'column', padding: '46px 60px 0 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#0E3F8C' }} />
+
+    <Box style={{ height: 60, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 34, color: '#0E3F8C', fontWeight: 'bold' }}>前期工作基础</Text>
+        <Text style={{ fontSize: 15, color: '#8B97A8' }}>04</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 20, marginTop: 20, height: 400 }}>
+        <Box style={{ width: 400, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 16, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 17, color: '#1E4FA8', fontWeight: 'bold' }}>双板 CAN 联调通过</Text>
+            <Image src="assets/dual_board.jpg" style={{ width: 368, height: 276, marginTop: 8, borderRadius: 4, objectFit: 'cover' }} />
+            <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 10 }}>A、B 两板经 CAN 连接，跨板收发数据正常</Text>
+        </Box>
+        <Box style={{ width: 400, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 16, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 17, color: '#D9534F', fontWeight: 'bold' }}>姿态识别实时显示</Text>
+            <Image src="assets/oled_tilt.jpg" style={{ width: 368, height: 276, marginTop: 8, borderRadius: 4, objectFit: 'cover' }} />
+            <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 10 }}>倾斜时 OLED 实时显示 TILT，识别结果正确</Text>
+        </Box>
+        <Box style={{ width: 320, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: 16, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 17, color: '#1E4FA8', fontWeight: 'bold' }}>客户端看板原型</Text>
+            <Box style={{ height: 276, marginTop: 8, alignItems: 'center', justifyContent: 'center' }}>
+                <Image src="assets/ui_monitor.png" style={{ width: 288, height: 276, borderRadius: 4, objectFit: 'contain' }} />
+            </Box>
+            <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 10 }}>实时状态、曲线、历史与指令下发</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ marginTop: 18, flexDirection: 'row', gap: 18, height: 100 }}>
+        <Box style={{ flex: 1, background: '#0E3F8C', borderRadius: 6, padding: '16px 22px', flexDirection: 'column', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>已完成</Text>
+            <Text style={{ fontSize: 16, color: '#CFE0F5', marginTop: 6 }}>硬件联调 · 决策树部署 · 看板原型</Text>
+        </Box>
+        <Box style={{ width: 420, background: '#FFFFFF', border: '1px solid #D9534F', borderRadius: 6, padding: '16px 22px', flexDirection: 'column', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 19, color: '#D9534F', fontWeight: 'bold' }}>待测（中期前补齐）</Text>
+            <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 6 }}>准确率 · 响应时延 · 资源占用</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 18, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>成都锦城学院 · 计算机与软件学院</Text>
+        <Text style={{ fontSize: 14, color: '#1E4FA8' }}>08</Text>
+    </Box>
+</Slide>

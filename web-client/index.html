@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>车身姿态异常检测系统 · 客户端</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ 顶部标题栏 ============ -->
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">▣</span>
+    <div>
+      <div class="title">姿态异常检测系统</div>
+      <div class="subtitle">EdgeGuard · STM32 + MPU6050 + 决策树</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="conn-status" class="conn conn-ok">● 已连接</span>
+    <span id="clock" class="clock">--:--:--</span>
+  </div>
+</header>
+
+<!-- ============ 导航 ============ -->
+<nav class="tabs">
+  <button class="tab active" data-tab="monitor">实时监控</button>
+  <button class="tab" data-tab="history">历史数据</button>
+  <button class="tab" data-tab="alerts">告警中心 <span id="alert-badge" class="badge">0</span></button>
+  <button class="tab" data-tab="control">远程控制</button>
+  <button class="tab" data-tab="device">设备管理</button>
+</nav>
+
+<!-- ============ 断线提示条（默认隐藏） ============ -->
+<div id="offline-bar" class="offline-bar hidden">
+  ⚠ 设备连接已断开，正在自动重连中…（模拟）
+</div>
+
+<main>
+
+  <!-- ============ Tab 1: 实时监控 ============ -->
+  <section id="tab-monitor" class="panel active">
+    <div class="grid-monitor">
+
+      <!-- 左：姿态仪表盘 + 场景模拟器 -->
+      <div class="card gauge-card">
+        <h3>当前姿态状态</h3>
+        <canvas id="gauge" width="240" height="240"></canvas>
+        <div id="status-text" class="status-text status-ok">正常 OK</div>
+        <div class="subtype" id="status-subtype">子类型：NORMAL</div>
+
+        <div class="divider"></div>
+        <h4>场景模拟器（演示用）</h4>
+        <div class="scene-btns">
+          <button class="scene active" data-scene="normal">平放</button>
+          <button class="scene" data-scene="tilt_slow">慢速倾斜</button>
+          <button class="scene" data-scene="tilt_fast">快速倾斜</button>
+          <button class="scene" data-scene="shake">猛晃</button>
+        </div>
+        <p class="hint">模拟器驱动虚拟 MPU6050 数据流，逻辑与板载 <code>ml_model.c</code> 一致</p>
+      </div>
+
+      <!-- 中：六轴数据卡片 -->
+      <div class="card data-card">
+        <h3>六轴实时数据 <span class="freq">刷新 20Hz</span></h3>
+        <div class="sensor-grid">
+          <div class="sensor"><span class="label">加速度 X (ax)</span><span id="v-ax" class="value">0</span></div>
+          <div class="sensor"><span class="label">加速度 Y (ay)</span><span id="v-ay" class="value">0</span></div>
+          <div class="sensor"><span class="label">加速度 Z (az)</span><span id="v-az" class="value">0</span></div>
+          <div class="sensor"><span class="label">角速度 X (gx)</span><span id="v-gx" class="value">0</span></div>
+          <div class="sensor"><span class="label">角速度 Y (gy)</span><span id="v-gy" class="value">0</span></div>
+          <div class="sensor"><span class="label">角速度 Z (gz)</span><span id="v-gz" class="value">0</span></div>
+        </div>
+
+        <div class="feature-box">
+          <h4>特征量（20 帧滑窗）</h4>
+          <div class="feature-row"><span>gy 方差 (gyvar)</span><span id="f-gyvar" class="mono">0</span></div>
+          <div class="feature-row"><span>gx 方差 (gxvar)</span><span id="f-gxvar" class="mono">0</span></div>
+          <div class="feature-row"><span>水平分量² (rh2)</span><span id="f-rh2" class="mono">0</span></div>
+          <div class="feature-row"><span>最近6帧 gx 均值 (rgx)</span><span id="f-rgx" class="mono">0</span></div>
+          <div class="feature-row"><span>最近6帧 gy 均值 (rgy)</span><span id="f-rgy" class="mono">0</span></div>
+        </div>
+      </div>
+
+      <!-- 右：实时曲线 -->
+      <div class="card chart-card">
+        <h3>实时曲线
+          <select id="ch-select">
+            <option value="ax">ax</option><option value="ay" selected>ay</option>
+            <option value="az">az</option><option value="gx">gx</option>
+            <option value="gy">gy</option><option value="gz">gz</option>
+          </select>
+        </h3>
+        <canvas id="realtime-chart" width="560" height="300"></canvas>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ Tab 2: 历史数据 ============ -->
+  <section id="tab-history" class="panel">
+    <div class="card">
+      <div class="toolbar">
+        <h3>历史数据查询</h3>
+        <div class="toolbar-right">
+          <label>起始 <input type="datetime-local" id="hist-start"></label>
+          <label>结束 <input type="datetime-local" id="hist-end"></label>
+          <button class="btn primary" id="btn-query">查询</button>
+          <button class="btn" id="btn-export">导出 CSV</button>
+        </div>
+      </div>
+
+      <div class="hist-chart-wrap">
+        <canvas id="hist-chart" width="1000" height="220"></canvas>
+      </div>
+
+      <div class="empty hidden" id="hist-empty">暂无符合条件的数据</div>
+
+      <table class="data-table" id="hist-table">
+        <thead>
+          <tr><th>时间</th><th>姿态</th><th>ax</th><th>ay</th><th>az</th><th>gx</th><th>gy</th><th>gz</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="pager" id="hist-pager"></div>
+    </div>
+  </section>
+
+  <!-- ============ Tab 3: 告警中心 ============ -->
+  <section id="tab-alerts" class="panel">
+    <div class="card">
+      <h3>告警列表（待处理）</h3>
+      <div class="empty hidden" id="alert-empty">暂无告警</div>
+      <table class="data-table" id="alert-table">
+        <thead><tr><th>时间</th><th>告警类型</th><th>详情</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>已处理记录</h3>
+      <div class="empty hidden" id="alert-done-empty">暂无处理记录</div>
+      <table class="data-table" id="alert-done-table">
+        <thead><tr><th>时间</th><th>告警类型</th><th>处理方式</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ Tab 4: 远程控制 ============ -->
+  <section id="tab-control" class="panel">
+    <div class="card">
+      <h3>远程控制指令</h3>
+      <div class="control-grid">
+        <button class="ctrl-btn" data-cmd="calibrate">传感器校准</button>
+        <button class="ctrl-btn" data-cmd="sample-50ms">采样率 20Hz</button>
+        <button class="ctrl-btn" data-cmd="sample-100ms">采样率 10Hz</button>
+        <button class="ctrl-btn" data-cmd="clear-alert">清除告警</button>
+        <button class="ctrl-btn danger" data-cmd="reboot">远程重启</button>
+      </div>
+      <p class="hint">指令下发 → 设备执行 → 状态回执，形成闭环（含防抖，重复点击 500ms 内忽略）</p>
+    </div>
+    <div class="card">
+      <h3>指令执行日志（时序闭环）</h3>
+      <div class="empty hidden" id="ctrl-empty">暂无指令记录</div>
+      <table class="data-table" id="ctrl-table">
+        <thead><tr><th>下发时间</th><th>指令</th><th>状态</th><th>回执时间</th><th>端到端时延</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ Tab 5: 设备管理 ============ -->
+  <section id="tab-device" class="panel">
+    <div class="grid-device">
+      <div class="card">
+        <h3>用户登录</h3>
+        <div class="form">
+          <label>账号 <input type="text" id="login-user" placeholder="admin"></label>
+          <label>密码 <input type="password" id="login-pass" placeholder="******"></label>
+          <button class="btn primary" id="btn-login">登录</button>
+        </div>
+        <p class="hint" id="login-tip">演示环境，任意账号密码可登录</p>
+      </div>
+      <div class="card">
+        <h3>设备绑定</h3>
+        <div class="form">
+          <label>设备编号 <input type="text" id="device-id" placeholder="例如 SN-B-0001"></label>
+          <button class="btn primary" id="btn-bind">绑定</button>
+          <button class="btn" id="btn-unbind">解绑</button>
+        </div>
+        <div id="bind-status" class="bind-status">当前设备：未绑定</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>

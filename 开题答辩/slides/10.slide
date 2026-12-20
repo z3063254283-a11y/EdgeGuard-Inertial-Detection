@@ -1,0 +1,25 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', flexDirection: 'column', padding: '0 96px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', bottom: 0, left: 0, width: 1280, height: 220, background: '#F0F5FC' }} />
+    <Box style={{ position: 'absolute', bottom: 220, left: 0, width: 1280, height: 1, background: '#D6DCE5' }} />
+
+    <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'center', paddingBottom: 50 }}>
+        <Text style={{ fontSize: 15, color: '#1E4FA8', letterSpacing: 3 }}>谢谢各位老师</Text>
+        <Text style={{ fontSize: 52, color: '#0E3F8C', fontWeight: 'bold', marginTop: 20 }}>恳请各位老师批评指正</Text>
+        <Box style={{ width: 96, height: 4, background: '#1E4FA8', marginTop: 28 }} />
+        <Text style={{ fontSize: 21, color: '#4A5568', marginTop: 24, lineHeight: 1.8 }}>
+            下一步，三月中期检查前，把准确率、响应时延、资源占用三组数据测出来。
+        </Text>
+    </Box>
+
+    <Box style={{ height: 180, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 40 }}>
+        <Box style={{ flexDirection: 'column', gap: 8 }}>
+            <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>赵浩杰 · 233020824</Text>
+            <Text style={{ fontSize: 15, color: '#4A5568' }}>成都锦城学院 · 计算机与软件学院</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 8, alignItems: 'flex-end' }}>
+            <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>指导教师：庄建</Text>
+            <Text style={{ fontSize: 15, color: '#4A5568' }}>2026 年 11 月 28 日</Text>
+        </Box>
+    </Box>
+</Slide>

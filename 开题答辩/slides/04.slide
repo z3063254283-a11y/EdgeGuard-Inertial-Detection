@@ -1,0 +1,47 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', flexDirection: 'column', padding: '46px 60px 0 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#0E3F8C' }} />
+
+    <Box style={{ height: 60, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 34, color: '#0E3F8C', fontWeight: 'bold' }}>国内外研究现状</Text>
+        <Text style={{ fontSize: 15, color: '#8B97A8' }}>01</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 22, marginTop: 26, height: 240 }}>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '24px 26px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold' }}>国外：部署工具链成熟</Text>
+            <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.75, marginTop: 14, flex: 1 }}>
+                TinyML 运行时通过静态内存分配与算子裁剪，把模型压到百 KB 量级；决策树可完全展开为条件分支，适合资源受限平台。CAN 已成为汽车与工业控制的主流现场总线。
+            </Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '24px 26px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold' }}>国内：单节点方案较成熟</Text>
+            <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.75, marginTop: 14, flex: 1 }}>
+                STM32 加惯性传感器的姿态检测较多，已完成驱动、解算与显示；轻量化集中在剪枝、量化、知识蒸馏，将神经网络压入 Cortex-M。
+            </Text>
+        </Box>
+    </Box>
+
+    <Box style={{ marginTop: 24, flexDirection: 'row', gap: 18, height: 210 }}>
+        <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderTop: '3px solid #1E4FA8', borderRadius: 4, padding: '20px 22px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>缺口一</Text>
+            <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold', marginTop: 8 }}>多为单节点集中式</Text>
+            <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.7, marginTop: 10, flex: 1 }}>缺少对多节点分布式部署与总线协同的讨论。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderTop: '3px solid #1E4FA8', borderRadius: 4, padding: '20px 22px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>缺口二</Text>
+            <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold', marginTop: 8 }}>决策树部署链路少</Text>
+            <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.7, marginTop: 10, flex: 1 }}>训练端与推理端特征严格一致这一工程问题，缺少系统验证。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderTop: '3px solid #1E4FA8', borderRadius: 4, padding: '20px 22px', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>缺口三</Text>
+            <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold', marginTop: 8 }}>实时性讨论不足</Text>
+            <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.7, marginTop: 10, flex: 1 }}>判定与总线通信任务间的调度关系与时延影响，研究较少。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 18, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>成都锦城学院 · 计算机与软件学院</Text>
+        <Text style={{ fontSize: 14, color: '#1E4FA8' }}>04</Text>
+    </Box>
+</Slide>

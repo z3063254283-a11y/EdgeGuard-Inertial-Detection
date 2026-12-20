@@ -1,0 +1,62 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', flexDirection: 'column', padding: '46px 60px 0 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 6, background: '#0E3F8C' }} />
+
+    <Box style={{ height: 60, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 34, color: '#0E3F8C', fontWeight: 'bold' }}>汇报内容</Text>
+        <Text style={{ fontSize: 15, color: '#8B97A8' }}>CONTENTS</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 14 }} />
+
+    <Box style={{ flexDirection: 'row', gap: 44, marginTop: 28, height: 520 }}>
+        <Box style={{ width: 300, background: '#0E3F8C', borderRadius: 6, padding: 32, flexDirection: 'column', justifyContent: 'space-between' }}>
+            <Box style={{ flexDirection: 'column', gap: 12 }}>
+                <Text style={{ fontSize: 15, color: '#B9CDEC', letterSpacing: 2 }}>五个部分</Text>
+                <Text style={{ fontSize: 30, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.45 }}>把这件事<br />讲清楚</Text>
+            </Box>
+            <Text style={{ fontSize: 15, color: '#B9CDEC', lineHeight: 1.7 }}>十分钟看完，<br />三分钟讲完</Text>
+        </Box>
+
+        <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'space-between' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24, borderBottom: '1px solid #E5E7EB', paddingBottom: 22 }}>
+                <Text style={{ fontSize: 40, color: '#B9CDEC', fontWeight: 'bold', width: 76 }}>01</Text>
+                <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+                    <Text style={{ fontSize: 26, color: '#1A2230', fontWeight: 'bold' }}>研究背景与现状</Text>
+                    <Text style={{ fontSize: 18, color: '#4A5568' }}>为什么要做，还差什么</Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24, borderBottom: '1px solid #E5E7EB', paddingBottom: 22 }}>
+                <Text style={{ fontSize: 40, color: '#B9CDEC', fontWeight: 'bold', width: 76 }}>02</Text>
+                <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+                    <Text style={{ fontSize: 26, color: '#1A2230', fontWeight: 'bold' }}>研究内容与目标</Text>
+                    <Text style={{ fontSize: 18, color: '#4A5568' }}>做什么，做到什么程度</Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24, borderBottom: '1px solid #E5E7EB', paddingBottom: 22 }}>
+                <Text style={{ fontSize: 40, color: '#B9CDEC', fontWeight: 'bold', width: 76 }}>03</Text>
+                <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+                    <Text style={{ fontSize: 26, color: '#1A2230', fontWeight: 'bold' }}>系统方案</Text>
+                    <Text style={{ fontSize: 18, color: '#4A5568' }}>整体架构与关键技术</Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24, borderBottom: '1px solid #E5E7EB', paddingBottom: 22 }}>
+                <Text style={{ fontSize: 40, color: '#B9CDEC', fontWeight: 'bold', width: 76 }}>04</Text>
+                <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+                    <Text style={{ fontSize: 26, color: '#1A2230', fontWeight: 'bold' }}>前期基础</Text>
+                    <Text style={{ fontSize: 18, color: '#4A5568' }}>已经做完的部分</Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+                <Text style={{ fontSize: 40, color: '#B9CDEC', fontWeight: 'bold', width: 76 }}>05</Text>
+                <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+                    <Text style={{ fontSize: 26, color: '#1A2230', fontWeight: 'bold' }}>进度安排</Text>
+                    <Text style={{ fontSize: 18, color: '#4A5568' }}>时间节点与预期成果</Text>
+                </Box>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 18, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>成都锦城学院 · 计算机与软件学院</Text>
+        <Text style={{ fontSize: 14, color: '#1E4FA8' }}>02</Text>
+    </Box>
+</Slide>
